@@ -2,89 +2,702 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRX Results Hack Ai - Premium Edition</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <title>Lottery Tricks Ai Predition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <style>
+    :root {
+      --primary: #00f5ff;
+      --secondary: #ff00e6;
+      --accent: #00ff9d;
+      --dark: #0a0a1a;
+      --darker: #050510;
+      --card-bg: rgba(15, 15, 35, 0.8);
+      --text: #ffffff;
+      --text-secondary: #b0b0d0;
+    }
+    
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
+    
     body {
-      background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
       font-family: 'Poppins', sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       min-height: 100vh;
-      color: #fff;
-      padding: 20px;
+      color: var(--text);
+      padding-top: 30px;
+      overflow-x: hidden;
     }
-    h2 {
-      font-size: 32px;
-      margin-bottom: 20px;
-      color: #ffd700;
-      text-shadow: 0 0 15px #ffd700;
-      text-align: center;
-    }
-    .btn {
-      display: block;
-      margin: 10px 0;
-      padding: 14px 20px;
-      font-size: 16px;
-      border: none;
-      border-radius: 50px;
-      background: linear-gradient(to right, #ff8c00, #ffd700);
-      color: #000;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      text-decoration: none;
-      text-align: center;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 0, 230, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 255, 157, 0.05) 0%, transparent 50%);
+      z-index: -1;
     }
+    
+    .glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+    
+    .glow-1 {
+      background: var(--primary);
+      top: -100px;
+      left: -100px;
+    }
+    
+    .glow-2 {
+      background: var(--secondary);
+      bottom: -100px;
+      right: -100px;
+    }
+    
     .container {
       text-align: center;
-      padding: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 20px;
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
-      max-width: 400px;
-      width: 100%;
-      margin-bottom: 15px;
+      padding: 40px 30px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 0 20px rgba(0, 245, 255, 0.1);
+      max-width: 480px;
+      width: 90%;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
     }
+    
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+    
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+    
+    h1 {
+      font-size: 36px;
+      letter-spacing: 1px;
+    }
+    
+    h2 {
+      font-size: 28px;
+    }
+    
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+      padding: 16px 25px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: var(--dark);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 245, 255, 0.3);
+    }
+    
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 245, 255, 0.5);
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(0, 245, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+    }
+    
+    .credit {
+      margin-top: 30px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+    
     .hidden {
       display: none;
     }
-    input {
-      padding: 12px;
+    
+    input[type="password"],
+    input[type="text"] {
+      padding: 15px 20px;
       margin: 10px 0;
       width: 100%;
       border: none;
       border-radius: 12px;
       font-size: 16px;
       text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    
+    .result-display {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      font-size: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .big {
+      color: var(--accent);
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0, 255, 157, 0.7);
+    }
+    
+    .small {
+      color: #ff4d4d;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+    }
+    
+    .premium-loader {
+      position: relative;
+      height: 120px;
+      margin: 20px 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .premium-loader::before {
+      content: "PREMIUM PROCESSING...";
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--primary);
+      text-shadow: 0 0 12px rgba(0, 245, 255, 0.8);
+      z-index: 2;
+    }
+    
+    .premium-loader::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(0, 245, 255, 0.1) 25%, rgba(0, 245, 255, 0.3) 50%, rgba(0, 245, 255, 0.1) 75%);
+      background-size: 400% 400%;
+      animation: premiumLoading 2s ease infinite;
+      border-radius: 20px;
+    }
+    
+    @keyframes premiumLoading {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    
+    .result-input {
+      text-align: center;
+    }
+    
+    .result-input input {
+      width: 100%;
+      height: 60px;
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+    }
+    
+    .badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--dark);
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+    }
+    
+    .timer {
+      text-align: center;
+      margin: 15px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .success-icon {
+      color: var(--accent);
+      font-size: 50px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px rgba(0, 255, 157, 0.7);
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .btn-container .btn {
+      flex: 1;
+    }
+    
+    .feature-list {
+      text-align: left;
+      margin: 20px 0;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      color: var(--text-secondary);
+    }
+    
+    .feature-item i {
+      color: var(--accent);
+      margin-right: 10px;
+      font-size: 18px;
     }
   </style>
 </head>
 <body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  
   <div class="container" id="mainMenu">
-    <h2>TRX Results Hack Ai</h2>
-    <a class="btn" href="https://www.cklottery.club/#/register?invitationCode=81487219676" target="_blank">Register</a>
-    <a class="btn" href="https://t.me/colourtradingincome2" target="_blank">Deposit / Withdraw Video</a>
-    <a class="btn" href="https://t.me/PGmoney67800" target="_blank">Main Channel</a>
-    <a class="btn" href="https://t.me/PGhaha369" target="_blank">Chat Gb</a>
-    <button class="btn" onclick="showPasswordPrompt()">TRX Results Hack</button>
-    <a class="btn" href="https://t.me/Paunggyi111" target="_blank">Key</a>
-    <div style="margin-top:20px;font-size:12px;color:#ccc;">Credit By Pyaunggyi</div>
+    <div class="logo">
+      <i class="fas fa-robot"></i>
+    </div>
+    <h1>Lottery Tricks Ai Predition</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 25px;">Premium Prediction System</p>
+    
+    <button class="btn" onclick="window.location.href='https://www.cklottery.club/#/register?invitationCode=81487219676'">
+      <i class="fas fa-user-plus"></i> Register
+    </button>
+    <button class="btn" onclick="window.location.href='https://t.me/colourtradingincome2'">
+      <i class="fas fa-video"></i> Deposit / Withdraw Video
+    </button>
+    <button class="btn" onclick="window.location.href='https://t.me/PGmoney67800'">
+      <i class="fas fa-broadcast-tower"></i> Main Channel
+    </button>
+    <button class="btn" onclick="window.location.href='https://t.me/PGhaha369'">
+      <i class="fas fa-comments"></i> Chat Group
+    </button>
+    <button class="btn btn-secondary pulse" onclick="showKeyPrompt()">
+      <i class="fas fa-key"></i> TRX Results Hack
+    </button>
+    <button class="btn" onclick="window.location.href='https://t.me/Paunggyi111'">
+      <i class="fas fa-key"></i> Get Premium Key
+    </button>
+    
+    <div class="feature-list">
+      <div class="feature-item">
+        <i class="fas fa-check-circle"></i>
+        <span>AI-Powered Predictions</span>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-check-circle"></i>
+        <span>Real-time Analysis</span>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-check-circle"></i>
+        <span>Premium Algorithms</span>
+      </div>
+    </div>
+    
+    <div class="credit">CREDITS BY PYAUNGGYI</div>
+  </div>
+
+  <!-- Key Activation System -->
+  <div class="container hidden" id="keyPrompt">
+    <div class="badge">PREMIUM</div>
+    
+    <div class="logo">
+      <i class="fas fa-lock"></i>
+    </div>
+    <h2>PREMIUM ACCESS</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 25px;">Enter your premium key to unlock AI predictions</p>
+    
+    <div class="input-group">
+      <label for="keyInput"><i class="fas fa-key"></i> ACCESS KEY</label>
+      <input type="text" id="keyInput" placeholder="Enter your premium access key">
+    </div>
+    
+    <button class="btn" onclick="activateKey()">
+      <i class="fas fa-unlock"></i> ACTIVATE PREMIUM
+    </button>
+    
+    <div class="timer" id="timer"></div>
+    
+    <div id="content" class="hidden">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3>PREMIUM ACTIVATED!</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 20px;">You now have access to the AI prediction system</p>
+      <button class="btn" onclick="showIdInput()">
+        <i class="fas fa-rocket"></i> CONTINUE TO PREDICTIONS
+      </button>
+    </div>
+  </div>
+
+  <!-- ID Input -->
+  <div class="container hidden" id="idInput">
+    <div class="logo">
+      <i class="fas fa-id-card"></i>
+    </div>
+    <h2>ENTER YOUR ID</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 25px;">Please provide your account ID to continue</p>
+    
+    <div class="input-group">
+      <label for="userId"><i class="fas fa-user"></i> ID NUMBER</label>
+      <input type="text" id="userId" placeholder="Enter ID (4-6 digits)" maxlength="6" pattern="\d{4,6}">
+    </div>
+    
+    <button class="btn" onclick="processId()">
+      <i class="fas fa-arrow-right"></i> CONTINUE
+    </button>
+  </div>
+
+  <!-- Results Input -->
+  <div class="container hidden" id="resultsInput">
+    <div class="logo">
+      <i class="fas fa-chart-bar"></i>
+    </div>
+    <h2>INPUT RESULTS</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 25px;">Enter the latest 5 results for analysis</p>
+    
+    <div class="results-grid">
+      <div class="result-input">
+        <input type="text" id="result1" maxlength="1" placeholder="0">
+      </div>
+      <div class="result-input">
+        <input type="text" id="result2" maxlength="1" placeholder="0">
+      </div>
+      <div class="result-input">
+        <input type="text" id="result3" maxlength="1" placeholder="0">
+      </div>
+      <div class="result-input">
+        <input type="text" id="result4" maxlength="1" placeholder="0">
+      </div>
+      <div class="result-input">
+        <input type="text" id="result5" maxlength="1" placeholder="0">
+      </div>
+    </div>
+    
+    <button class="btn" onclick="calculateResults()">
+      <i class="fas fa-calculator"></i> ANALYZE RESULTS
+    </button>
+  </div>
+
+  <!-- Results Output -->
+  <div class="container hidden" id="resultsOutput">
+    <div class="logo">
+      <i class="fas fa-chart-line"></i>
+    </div>
+    <h2>PREDICTION RESULT</h2>
+    
+    <div id="output">
+      <div class="result-display" id="resultNumbers">
+        Results will appear here
+      </div>
+      <div class="result-display" id="bigSmallResult">
+        Prediction will appear here
+      </div>
+    </div>
+    
+    <div class="premium-loader hidden" id="resultsLoader"></div>
+    
+    <div class="btn-container">
+      <button class="btn btn-secondary" onclick="nextRound()">
+        <i class="fas fa-redo"></i> NEXT ROUND
+      </button>
+    </div>
   </div>
 
   <script>
-    function showPasswordPrompt() {
-      alert("Premium feature - Password required");
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAy3QvFmhKiOX38MZiINfZq2yYXGhb7uL8",
+      authDomain: "ck-adm.firebaseapp.com",
+      databaseURL: "https://ck-adm-default-rtdb.europe-west1.firebasedatabase.app/",
+      projectId: "ck-adm",
+      storageBucket: "ck-adm.appspot.com",
+      messagingSenderId: "192822942347",
+      appId: "1:192822942347:web:f27eee393e16c84544528e"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Global Variables
+    let expireTime = parseInt(localStorage.getItem('expireTime')) || 0;
+    let timerInterval;
+
+    function showKeyPrompt() {
+      document.getElementById('mainMenu').classList.add('hidden');
+      document.getElementById('keyPrompt').classList.remove('hidden');
+      
+      // Check if there's an active session
+      if (expireTime && Date.now() < expireTime) {
+        document.getElementById('content').classList.remove('hidden');
+        startSession();
+      }
+    }
+
+    function activateKey() {
+      const key = document.getElementById('keyInput').value.trim().toUpperCase();
+      if (!key) {
+        alert("Please enter a key");
+        return;
+      }
+
+      // Show loading state
+      const btn = document.querySelector('#keyPrompt .btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...';
+      btn.disabled = true;
+
+      db.ref('keys/' + key).once('value').then(snapshot => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          if (data.used) {
+            alert("This key is already used!");
+            return;
+          }
+          
+          const extraTime = data.duration * 60 * 1000;
+          expireTime = Math.max(Date.now(), expireTime) + extraTime;
+          localStorage.setItem('expireTime', expireTime);
+          
+          db.ref('keys/' + key).update({ used: true });
+          
+          // Show success
+          document.getElementById('content').classList.remove('hidden');
+          alert(`Key Activated! Added ${data.duration} minutes`);
+          startSession();
+        } else {
+          alert("Invalid Key");
+        }
+      }).catch(error => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert("Connection error. Please try again.");
+        console.error(error);
+      });
+    }
+
+    function startSession() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+      const now = Date.now();
+      const remaining = expireTime - now;
+      
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timer').textContent = "Premium expired";
+        document.getElementById('content').classList.add('hidden');
+        localStorage.removeItem('expireTime');
+        return;
+      }
+      
+      const hours = Math.floor(remaining / (1000 * 60 * 60));
+      const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+      
+      document.getElementById('timer').textContent = `Premium expires in: ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    function showIdInput() {
+      document.getElementById('keyPrompt').classList.add('hidden');
+      document.getElementById('idInput').classList.remove('hidden');
+    }
+
+    function processId() {
+      const userId = document.getElementById('userId').value;
+      if (!/^\d{4,6}$/.test(userId)) {
+        alert("Please enter a valid ID number (4-6 digits)");
+        return;
+      }
+      document.getElementById('idInput').classList.add('hidden');
+      document.getElementById('resultsInput').classList.remove('hidden');
+    }
+
+    function calculateResults() {
+      const result1 = document.getElementById('result1').value;
+      const result2 = document.getElementById('result2').value;
+      const result3 = document.getElementById('result3').value;
+      const result4 = document.getElementById('result4').value;
+      const result5 = document.getElementById('result5').value;
+
+      if (![result1, result2, result3, result4, result5].every(d => /^\d$/.test(d))) {
+        alert("Please enter valid single digits (0-9) for all results");
+        return;
+      }
+
+      document.getElementById('resultsInput').classList.add('hidden');
+      document.getElementById('resultsOutput').classList.remove('hidden');
+      document.getElementById('resultsLoader').classList.remove('hidden');
+
+      document.getElementById('resultNumbers').textContent = `Results: ${result1} ${result2} ${result3} ${result4} ${result5}`;
+
+      setTimeout(() => {
+        document.getElementById('resultsLoader').classList.add('hidden');
+        const firstDigit = parseInt(result1);
+        const bigSmall = firstDigit < 5 ? "SMALL" : "BIG";
+        const resultClass = firstDigit < 5 ? "small" : "big";
+        document.getElementById('bigSmallResult').innerHTML = `<span class="${resultClass}">${bigSmall}</span>`;
+      }, 2000);
+    }
+
+    function nextRound() {
+      ['result1', 'result2', 'result3', 'result4', 'result5'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('resultsOutput').classList.add('hidden');
+      document.getElementById('resultsInput').classList.remove('hidden');
     }
   </script>
 </body>
 </html>
+
